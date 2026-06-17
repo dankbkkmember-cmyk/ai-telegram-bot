@@ -9,6 +9,19 @@ const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+const express = require("express");
+const app = express();
+
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) => {
+  res.send("AI Marketing Bot Running");
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server listening on port ${PORT}`);
+});
+
 const strategist = fs
   .readFileSync("./knowledge/01-strategist.md", "utf8")
   .slice(0, 2000);
